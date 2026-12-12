@@ -1,0 +1,23 @@
+[Unit]
+Description=A-Share Strategy Lab Web
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=stock
+Group=stock
+WorkingDirectory=/opt/stock-trading
+EnvironmentFile=/opt/stock-trading/.env
+ExecStart=/opt/stock-trading/target/release/a-share-strategy-lab
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65535
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/stock-trading/storage
+
+[Install]
+WantedBy=multi-user.target

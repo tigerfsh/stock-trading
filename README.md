@@ -154,4 +154,3 @@ flowchart LR
 - 任务租约回收和 Worker 重试的完整运维界面
 - 真实行情源长期运行的数据质量告警
 - 线上 SQLite 备份和恢复演练自动化
-# stock-trading

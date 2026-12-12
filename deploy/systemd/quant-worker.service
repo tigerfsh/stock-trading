@@ -1,0 +1,19 @@
+[Unit]
+Description=A-Share Strategy Lab Local Quant Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=stock
+Group=stock
+WorkingDirectory=/opt/stock-trading/quant
+EnvironmentFile=/opt/stock-trading/quant/.env
+Environment=UV_CACHE_DIR=/var/lib/stock-trading/uv-cache
+ExecStart=/usr/local/bin/uv run python -m quant worker
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

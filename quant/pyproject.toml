@@ -1,0 +1,18 @@
+[project]
+name = "a-share-quant"
+version = "0.1.0"
+description = "Local quantitative engine for the A-share strategy lab"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.28.1", "numpy>=2.2.0", "pandas>=2.3.0", "sqlalchemy>=2.0.40"]
+
+[project.optional-dependencies]
+data = ["akshare>=1.17.0", "baostock>=0.8.9"]
+postgres = ["psycopg[binary]>=3.2.9"]
+dev = ["pytest>=8.4.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+package = true
